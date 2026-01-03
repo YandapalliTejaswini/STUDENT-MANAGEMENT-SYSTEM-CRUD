@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Dashboard</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" rel="stylesheet">
+
+    <style>
+        body {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            min-height: 100vh;
+        }
+        .card {
+            border-radius: 15px;
+        }
+        .table {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+    </style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="#">
+            🎓 Student Management System
+        </a>
+        <div class="d-flex">
+            <a href="/add" class="btn btn-success me-2">
+                ➕ Add Student
+            </a>
+        </div>
+    </div>
+</nav>
+
+<div class="container mt-4">
+
+    <!-- DASHBOARD CARDS -->
+    <div class="row mb-4 text-white">
+
+        <div class="col-md-4">
+            <div class="card bg-primary shadow text-center">
+                <div class="card-body">
+                    <h5>Total Students</h5>
+                    <h2>{{ total_students }}</h2>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card bg-success shadow text-center">
+                <div class="card-body">
+                    <h5>Database Status</h5>
+                    <h4>Connected ✅</h4>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-md-4">
+            <div class="card bg-warning shadow text-center">
+                <div class="card-body">
+                    <h5>System Mode</h5>
+                    <h4>Active 🚀</h4>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SEARCH BAR -->
+    <form method="GET" class="mb-3">
+        <div class="input-group">
+            <input type="text" name="search" class="form-control"
+                   placeholder="🔍 Search student by name">
+            <button class="btn btn-dark">Search</button>
+        </div>
+    </form>
+
+    <!-- STUDENT TABLE -->
+    <div class="table-responsive shadow">
+        <table class="table table-hover text-center">
+            <thead class="table-dark">
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Grade</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            {% for s in students %}
+                <tr>
+                    <td>{{ s.id }}</td>
+                    <td>{{ s.name }}</td>
+                    <td>{{ s.age }}</td>
+                    <td>{{ s.grade }}</td>
+                    <td>
+                        <a href="/view/{{ s.id }}" class="btn btn-info btn-sm">
+                            👁 View
+                        </a>
+                        <a href="/edit/{{ s.id }}" class="btn btn-warning btn-sm">
+                            ✏ Edit
+                        </a>
+                        <a href="/delete/{{ s.id }}" class="btn btn-danger btn-sm"
+                           onclick="return confirm('Are you sure?')">
+                            ❌ Delete
+                        </a>
+                    </td>
+                </tr>
+            {% endfor %}
+            </tbody>
+        </table>
+    </div>
+
+</div>
+
+</body>
+</html>
